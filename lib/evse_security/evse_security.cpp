@@ -344,7 +344,8 @@ EvseSecurity::EvseSecurity(const FilePaths& file_paths, const std::optional<std:
     this->garbage_collect_time = garbage_collect_time.value_or(DEFAULT_GARBAGE_COLLECT_TIME);
 
     // Start GC timer
-    garbage_collect_timer.interval([this]() { this->garbage_collect(); }, this->garbage_collect_time);
+    // This causes segfaults, figure out why, disabled for now
+    // garbage_collect_timer.interval([this]() { this->garbage_collect(); }, this->garbage_collect_time);
 }
 
 EvseSecurity::~EvseSecurity() {
